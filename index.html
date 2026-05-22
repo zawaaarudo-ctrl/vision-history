@@ -9953,6 +9953,107 @@ _teaserStyle.textContent = `
     border: 1px solid var(--line, #e0ddd2);
     white-space: nowrap;
   }
+
+  /* ── мобильная адаптация ── */
+  @media (max-width: 720px) {
+    /* нативный body-scroll вместо вложенного скролла */
+    html, body { height: auto !important; overflow: visible !important; }
+    .app { height: auto !important; min-height: 100vh; }
+    .workspace { overflow: visible !important; height: auto; }
+    .content { overflow-y: visible !important; }
+
+    /* sidebar → горизонтальная полоса чипов, sticky сверху */
+    .sidebar {
+      max-height: none !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .sidebar .section-label { display: none; }
+    .mod-list {
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      padding: 8px 10px;
+      margin: 0;
+      width: max-content;
+    }
+    .mod {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-left: none;
+      border-bottom: 2px solid transparent;
+      margin-left: 0;
+      border-radius: 4px;
+    }
+    .mod.active {
+      border-left-color: transparent;
+      border-bottom-color: var(--accent);
+    }
+    .mod .num { display: none; }
+    .mod .name { font-size: 13px; line-height: 1.2; }
+
+    /* content: меньше отступов + клип на случай переполнения внутренних блоков */
+    .content {
+      padding: 18px 14px 40px;
+      max-width: 100%;
+      overflow-x: hidden !important;
+    }
+    .content > * { max-width: 100%; min-width: 0; }
+
+    /* модуль 1: доска и md документ — один над другим */
+    .demo, .arcs-block, .teaser-spoiler { max-width: 100%; min-width: 0; }
+    .demo-body {
+      grid-template-columns: 1fr !important;
+      gap: 20px;
+    }
+    .demo-body > * { min-width: 0; max-width: 100%; }
+    .demo-body > .sheet {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 14px;
+    }
+    .demo-body > .year-doc {
+      width: 100%;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+
+    /* спойлер: не даём blur-контенту растягивать родителя */
+    .teaser-spoiler-content {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .arc-detail { grid-template-columns: 1fr !important; }
+
+    /* структура сюжетной арки: 5 колонок → 1 */
+    .arc-explainer .explainer-stages,
+    .arc-explainer .explainer-descs {
+      grid-template-columns: 1fr !important;
+      gap: 4px;
+    }
+    .arc-explainer .explainer-stages .stage { height: auto; padding: 10px 12px; }
+    .arc-explainer .explainer-desc { padding: 14px 16px; }
+
+    /* заголовки чуть мельче, без боковых линий (они не помещаются) */
+    .arch-layers-title { font-size: 19px !important; margin-bottom: 18px; }
+    .arch-layers-title::before,
+    .arch-layers-title::after { display: none !important; }
+    .demo-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+
+    /* спойлер: компактнее */
+    .teaser-spoiler { padding: 44px 0 64px; margin-top: 24px; }
+    .teaser-spoiler-label {
+      font-size: 9.5px;
+      padding: 8px 16px;
+      letter-spacing: 0.16em;
+    }
+  }
 `;
 document.head.appendChild(_teaserStyle);
 
